@@ -9,6 +9,7 @@ body {
   width: 100vw;
   min-height: 100vh;
   margin: 0;
+  overflow: hidden;
 }
 
 header {
@@ -20,10 +21,10 @@ header {
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 header > h1 {
@@ -39,20 +40,38 @@ header > p {
 
 .game-status {
   width: 60%;
-  height: 60px;
+  height: clamp(3rem, 2.6479rem + 1.5023vw, 4rem);
   margin: 2rem auto;
   border-radius: 10px;
-  background-color: #7a5ea7;
   color: #f9f4da;
   font-style: italic;
   text-align: center;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 0.5rem;
 }
 
 .game-status > h2 {
   font-size: clamp(1rem, 0.8239rem + 0.7512vw, 1.5rem);
+  margin: 0;
+}
+
+.game-status > p {
+  margin: 0;
+}
+
+.lost {
+  background-color: #ba2a2a;
+}
+
+.won {
+  background-color: #10a95b;
+}
+
+.wrong {
+  background-color: #7a5ea7;
 }
 
 .lang-chip-container {
@@ -94,6 +113,10 @@ header > p {
   font-weight: 700;
 }
 
+.word-container > p.missed-letter {
+  color: #ec5d49;
+}
+
 .keyboard {
   display: flex;
   flex-wrap: wrap;
@@ -118,9 +141,25 @@ header > p {
   font-weight: 500;
   font-size: clamp(1rem, 0.6479rem + 1.5023vw, 2rem);
   cursor: pointer;
+  transition: background-color 250ms linear;
+}
+
+.keyboard > button.wrong-letter {
+  background-color: #ec5d49;
+}
+
+.keyboard > button.right-letter {
+  background-color: #10a95b;
+}
+
+.keyboard > button:disabled {
+  opacity: 50%;
+  cursor: not-allowed;
 }
 
 .new-game {
+  visibility: hidden;
+  opacity: 0;
   width: 60%;
   max-width: 20rem;
   border-radius: 4px;
@@ -131,4 +170,40 @@ header > p {
   font-size: clamp(1rem, 0.6479rem + 1.5023vw, 2rem);
   font-weight: 500;
   margin: 3rem auto;
+  transition: opacity 1s;
+  cursor: pointer;
+}
+
+.show-button {
+  visibility: visible;
+  opacity: 1;
+}
+
+.animate-rotate {
+  animation: rotate 2s ease-in;
+  animation-fill-mode: forwards;
+}
+
+.animate-fall {
+  animation: fall 2s ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateX(0);
+  }
+
+  100% {
+    transform: rotateX(3turn);
+  }
+}
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(calc(100vh));
+  }
 }

@@ -32,9 +32,10 @@ This is a recreation of the second capstone project in the [Scrimba Course](http
 - Display a celebration on a won game
 - Display a new game button once the game is over, which resets the game and selects another random word
 
-### Project Notes
+#### Project Notes
 
-The files containing the array of languages and random words have been copied from the original project on Scrimba. 
+- A Figma design file was provided for this challenge, I have maintained a close likeness to the designs, but aimed for a more responsive approach over trying to make it look exactly a-like.
+- The files containing the array of languages and random words have been copied from the original project on Scrimba. I also copied over the ultils.js file, I was only going to copy over the farewell text options, but the rest of the code is simple enough so just decided to copy the entire functions. 
 
 ### Screenshot
 
@@ -49,12 +50,9 @@ The files containing the array of languages and random words have been copied fr
 ### Built with
 
 - Semantic HTML5 markup
-- SASS
 - Flexbox
 - Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-  - React useState
-  - React useEffect
+- [React](https://reactjs.org/)
 
 ### What I learned
 
