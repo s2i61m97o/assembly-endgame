@@ -3,15 +3,15 @@ import {clsx} from "clsx";
 import {languages} from "./assets/languages";
 import {getFarewellText, getRandomWord} from "./assets/utils";
 import Confetti from "react-confetti";
+import Typewriter from "typewriter-effect";
 import "./App.css";
 
 function App() {
   // State
-  const [word, setWord] = useState("react");
+  const [word, setWord] = useState(() => getRandomWord());
   const [guessedLetters, setGuessedLetters] = useState([]);
 
   // Derived State
-
   const wrongGuessCount = guessedLetters.filter(
     (letter) => !word.includes(letter)
   ).length;
@@ -29,7 +29,6 @@ function App() {
   const keys = "abcdefghijklmnopqrstuvwxyz";
 
   const languageChips = languages.map((language, index) => {
-
     const styles = {
       backgroundColor: language.backgroundColor,
       color: language.color,
@@ -39,7 +38,11 @@ function App() {
         key={index}
         className={clsx(wrongGuessCount > index && "animate-fall")}
       >
-        <p key={index} className={clsx("chip", wrongGuessCount > index && "animate-rotate")} style={styles}>
+        <p
+          key={index}
+          className={clsx("chip", wrongGuessCount > index && "animate-rotate")}
+          style={styles}
+        >
           {language.name}
         </p>
       </span>
@@ -90,31 +93,22 @@ function App() {
 
   function getGameStatus() {
     if (isGameWon) {
-      return (
-        <>
-          <h2>You won!</h2>
-          <p>Well done! 🎉</p>
-        </>
-      );
+      return "You Won!";
     }
 
     if (isGameLost) {
-      return (
-        <>
-          <h2>Game Over!</h2>
-          <p>You lose! Better start learning Assembly 😭</p>
-        </>
-      );
+      return "Game Over";
     }
 
-    if (wrongLastGuess)
-      return <p>{getFarewellText(languages[wrongGuessCount - 1].name)}</p>;
+    if (wrongLastGuess) {
+      return getFarewellText(languages[wrongGuessCount - 1].name);
+    }
   }
 
-  const statusColor = isGameOver
-    ? isGameWon
-      ? "won"
-      : "lost"
+  const statusColor = isGameWon
+    ? "won"
+    : isGameLost
+    ? "lost"
     : wrongLastGuess
     ? "wrong"
     : undefined;
@@ -126,7 +120,7 @@ function App() {
 
   return (
     <>
-      {isGameWon && <Confetti />}
+      {isGameWon && <Confetti numberOfPieces={250} recycle={true} />}
       <header>
         <h1>Assembly: Endgame</h1>
         <p>
@@ -136,7 +130,24 @@ function App() {
       </header>
       <main>
         <section className={clsx("game-status", statusColor)}>
-          {getGameStatus()}
+          {
+            <h2>
+              {isGameOver ? (
+                getGameStatus()
+              ) : (
+                <Typewriter
+                  options={{
+                    strings: [getGameStatus()],
+                    autoStart: true,
+                    loop: isGameOver,
+                    cursor: "",
+                    delay: 50,
+                    pauseFor: 2500,
+                  }}
+                />
+              )}
+            </h2>
+          }
         </section>
         <section className="lang-chip-container">{languageChips}</section>
         <section className="word-container">{letterEls}</section>

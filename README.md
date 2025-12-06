@@ -54,13 +54,6 @@ This is a recreation of the second capstone project in the [Scrimba Course](http
 - Mobile-first workflow
 - [React](https://reactjs.org/)
 
-### What I learned
-
-
-
-### Continued development
-
-
 
 ### Useful resources
 

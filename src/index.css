@@ -51,6 +51,7 @@ header > p {
   justify-content: center;
   align-items: center;
   padding: 0.5rem;
+  transition: background-color 250ms ease-in;
 }
 
 .game-status > h2 {
@@ -64,14 +65,23 @@ header > p {
 
 .lost {
   background-color: #ba2a2a;
+  transition-delay: 3000ms;
+  transition: background-color 250ms linear;
+  box-shadow: 0 1px 1px 1px#d7d7d7;
 }
 
 .won {
   background-color: #10a95b;
+  transition-delay: 3000ms;
+  transition: background-color 250ms linear;
+  box-shadow: 0 1px 1px 1px#d7d7d7;
 }
 
 .wrong {
   background-color: #7a5ea7;
+  box-shadow: 0 1px 1px 1px#d7d7d7;
+  transition-delay: 3000ms;
+  transition: background-color 250ms linear;
 }
 
 .lang-chip-container {
@@ -141,15 +151,19 @@ header > p {
   font-weight: 500;
   font-size: clamp(1rem, 0.6479rem + 1.5023vw, 2rem);
   cursor: pointer;
-  transition: background-color 250ms linear;
+  transition: background-color 500ms linear, opacity 500ms linear;
+  transition-delay: 0s, 0s;
 }
 
 .keyboard > button.wrong-letter {
   background-color: #ec5d49;
+  opacity: 0.5;
+  transition-delay: 0s, 2s;
 }
 
 .keyboard > button.right-letter {
   background-color: #10a95b;
+  transition-delay: 0s, 2s;
 }
 
 .keyboard > button:disabled {
