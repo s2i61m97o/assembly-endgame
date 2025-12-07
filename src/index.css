@@ -81,7 +81,7 @@ header > p {
   background-color: #7a5ea7;
   box-shadow: 0 1px 1px 1px#d7d7d7;
   transition-delay: 3000ms;
-  transition: background-color 250ms linear;
+  transition: background-color 250ms linear, box-shadow 300ms linear ;
 }
 
 .lang-chip-container {

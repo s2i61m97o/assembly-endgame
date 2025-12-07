@@ -22,7 +22,7 @@ A hangman-style React game where you guess letters to reveal a hidden word. Ever
 ## Credits
 
 - Original project concept and assets: [Scrimba Learn React](https://scrimba.com/learn-react-c0e) course
-- Confetti and typewriter effects (optional): [react-confetti](https://www.npmjs.com/package/react-confetti), [typewriter-effect](https://www.npmjs.com/package/typewriter-effect)
+- Confetti and typewriter effects: [react-confetti](https://www.npmjs.com/package/react-confetti), [typewriter-effect](https://www.npmjs.com/package/typewriter-effect)
 
 ## Author
 

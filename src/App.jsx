@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useEffect, useRef} from "react";
 import {clsx} from "clsx";
 import {languages} from "./assets/languages";
 import {getFarewellText, getRandomWord} from "./assets/utils";
@@ -27,6 +27,40 @@ function App() {
 
   // Static State
   const keys = "abcdefghijklmnopqrstuvwxyz";
+  const newGameBtn = useRef(null);
+
+  useEffect(() => {
+    function handleKeyPress(e) {
+      if (
+        ![e.ctrlKey, e.altKey, e.shiftKey, e.eventKey].some(
+          (pressed) => pressed === true
+        )
+      ) {
+        if (!isGameOver) {
+          const validatePattern = /^[a-zA-Z]$/;
+          if (
+            validatePattern.test(e.key) &&
+            !guessedLetters.includes(e.key.toLowerCase())
+          ) {
+            setGuessedLetters((prevGuesses) => [
+              ...prevGuesses,
+              e.key.toLowerCase(),
+            ]);
+          }
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyPress);
+
+    return () => window.removeEventListener("keydown", handleKeyPress);
+  });
+
+  useEffect(() => {
+    if (isGameOver) {
+      newGameBtn.current.focus();
+    }
+  }, [isGameOver]);
 
   const languageChips = languages.map((language, index) => {
     const styles = {
@@ -155,6 +189,7 @@ function App() {
         <button
           className={clsx("new-game", isGameOver && "show-button")}
           onClick={startNewGame}
+          ref={newGameBtn}
         >
           New Game
         </button>
